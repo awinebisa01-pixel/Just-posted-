@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Coins App</title>
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+
+  <style>
+    body {
+      background: black;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+    }
+
+    .box {
+      max-width: 400px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .coin {
+      background: #1c1c1c;
+      padding: 15px;
+      margin: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .coin:hover {
+      background: #ff0050;
+    }
+
+    button {
+      background: #ff0050;
+      color: white;
+      border: none;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    input {
+      padding: 10px;
+      width: 80%;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>🔥 Coins App</h2>
+
+<h1 id="balance">0</h1>
+
+<div class="coin" onclick="buy(100)">Buy 100 Coins</div>
+<div class="coin" onclick="buy(500)">Buy 500 Coins</div>
+
+<input id="user" placeholder="Send to user">
+<button onclick="send()">Send 50</button>
+
+</div>
+
+<script>
+
+let balance = localStorage.getItem("coins") || 0;
+document.getElementById("balance").innerText = balance;
+
+function buy(amount) {
+  let handler = PaystackPop.setup({
+    key: "YOUR_PAYSTACK_PUBLIC_KEY",
+    email: "test@email.com",
+    amount: amount * 100,
+    currency: "GHS",
+
+    callback: function() {
+      balance = parseInt(balance) + amount;
+      localStorage.setItem("coins", balance);
+      document.getElementById("balance").innerText = balance;
+      alert("Payment successful!");
+    }
+  });
+
+  handler.openIframe();
+}
+
+function send() {
+  if (balance >= 50) {
+    balance -= 50;
+    localStorage.setItem("coins", balance);
+    document.getElementById("balance").innerText = balance;
+    alert("Sent!");
+  } else {
+    alert("Not enough coins");
+  }
+}
+
+</script>
+
+</body>
+</html>
